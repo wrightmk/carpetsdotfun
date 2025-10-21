@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+:root {
+  /* Color Palette - Rugs.fun Design System */
+  --color-bg: #0e0f12; /* App background */
+  --color-panel: #171a20; /* Cards/panels */
+  --color-panel2: #1d2129; /* Inset areas/header */
+  --color-stroke: #2a2f3a; /* Borders & separators */
+  --color-text: #d9dee7; /* Primary text */
+  --color-mute: #8b93a7; /* Secondary text */
+  --color-up: #3ad26b; /* Green P/L */
+  --color-down: #ff4d4f; /* Red P/L */
+  --color-orange: #ff7a00; /* LONG button */
+  --color-blue: #233142; /* SHORT idle bg */
+  --color-short: #1e2a3a; /* SHORT active bg */
+  --color-btn: #1f242d; /* Generic button */
+  --color-accent: #2f3848; /* Chips rail */
+  --color-success: #15c768; /* Place bet button */
+
+  /* Gradient variables */
+  --gradient-game-area: linear-gradient(180deg, #2a1810 0%, #1a0f0a 100%);
+  --gradient-gold: linear-gradient(135deg, #ffc700 0%, #ff7a00 100%);
+  --gradient-danger: linear-gradient(135deg, #ff4d4f 0%, #dc2626 100%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-panel2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-stroke);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-mute);
+}
+
+/* Input number remove arrows */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Shake animation for loss */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+.shake {
+  animation: shake 0.3s ease-in-out;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .shake {
+    animation: none;
+  }
+}
+
+/* Game area gradient background */
+.game-area-gradient {
+  background: var(--gradient-game-area);
+}
+
+/* Custom scrollbar for leaderboard */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--color-panel2);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-stroke);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-mute);
+}
+
+/* Custom slider styling */
+input[type="range"].slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 4px;
+  outline: none;
+}
+
+input[type="range"].slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-orange);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(255, 122, 0, 0.5);
+  transition: transform 0.1s ease;
+}
+
+input[type="range"].slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-orange);
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 8px rgba(255, 122, 0, 0.5);
+  transition: transform 0.1s ease;
+}
+
+input[type="range"].slider::-moz-range-thumb:hover {
+  transform: scale(1.1);
+}
+
+/* Red slider styling for trading controls */
+input[type="range"].slider-red {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 4px;
+  outline: none;
+}
+
+input[type="range"].slider-red::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ff4d4f;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(255, 77, 79, 0.6);
+  transition: transform 0.1s ease;
+  border: 3px solid #ffffff;
+}
+
+input[type="range"].slider-red::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 4px 16px rgba(255, 77, 79, 0.8);
+}
+
+input[type="range"].slider-red::-webkit-slider-thumb:active {
+  transform: scale(1.1);
+}
+
+input[type="range"].slider-red::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ff4d4f;
+  cursor: pointer;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 12px rgba(255, 77, 79, 0.6);
+  transition: transform 0.1s ease;
+}
+
+input[type="range"].slider-red::-moz-range-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 4px 16px rgba(255, 77, 79, 0.8);
+}
+
+input[type="range"].slider-red::-moz-range-thumb:active {
+  transform: scale(1.1);
+}
+
+/* Animated gradient text */
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.text-gradient-animated {
+  background: linear-gradient(90deg, #ffc700, #ff7a00, #ff4d4f, #ffc700);
+  background-size: 200% auto;
+  animation: gradient-shift 3s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Typography scale for overlays */
+.heading-mega {
+  font-size: clamp(4rem, 8vw, 7rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.heading-large {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.heading-medium {
+  font-size: clamp(1.5rem, 3vw, 3rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
